@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>پویا جاسوس</title>
+    
+    <!-- ========== آیکون‌های سفارشی برای iOS / iPadOS ========== -->
+    <!-- آیکون برای iPhone (180x180) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231a472a'/%3E%3Ccircle cx='90' cy='90' r='75' fill='%23f9d423'/%3E%3Ctext x='90' y='125' font-size='80' text-anchor='middle' fill='%231a472a' font-weight='bold'%3E🕵️%3C/text%3E%3C/svg%3E">
+    
+    <!-- آیکون برای iPad (152x152) -->
+    <link rel="apple-touch-icon" sizes="152x152" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 152'%3E%3Crect width='152' height='152' fill='%231a472a'/%3E%3Ccircle cx='76' cy='76' r='63' fill='%23f9d423'/%3E%3Ctext x='76' y='105' font-size='68' text-anchor='middle' fill='%231a472a' font-weight='bold'%3E🕵️%3C/text%3E%3C/svg%3E">
+    
+    <!-- آیکون برای دستگاه‌های قدیمی (120x120) -->
+    <link rel="apple-touch-icon" sizes="120x120" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%231a472a'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%23f9d423'/%3E%3Ctext x='60' y='83' font-size='52' text-anchor='middle' fill='%231a472a' font-weight='bold'%3E🕵️%3C/text%3E%3C/svg%3E">
+    
+    <!-- آیکون برای Spotlight Search (76x76) -->
+    <link rel="apple-touch-icon" sizes="76x76" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Crect width='76' height='76' fill='%231a472a'/%3E%3Ccircle cx='38' cy='38' r='30' fill='%23f9d423'/%3E%3Ctext x='38' y='53' font-size='32' text-anchor='middle' fill='%231a472a'%3E🕵️%3C/text%3E%3C/svg%3E">
+    
+    <!-- رنگ نوار وضعیت (status bar) برای iOS -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- مخفی کردن نوار آدرس (تبدیل به اپلیکیشن تمام صفحه) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <!-- نام نمایشی روی صفحه اصلی -->
+    <meta name="apple-mobile-web-app-title" content="پویا جاسوس">
+    
+    <!-- رنگ تم برای مرورگر (آیفون و اندروید) -->
+    <meta name="theme-color" content="#1a472a">
+    
+    <style>
+        /* بقیه استایل‌ها به همین صورت باقی میمونه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b2b26 0%, #163a2f 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app {
+            max-width: 550px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 48px;
+            padding: 28px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 42px;
+            color: #f9e45b;
+            text-shadow: 3px 3px 0 #5a3e1b;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a3a2f;
+            font-size: 16px;
+        }
+        input, select {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 60px;
+            font-size: 18px;
+            font-family: inherit;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #f9d423;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: 800;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.1s;
+            margin-top: 10px;
+            font-family: inherit;
+            box-shadow: 0 5px 0 #b6452b;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b6452b;
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 5px 0 #2a7faa;
+        }
+
+        .reveal-screen {
+            text-align: center;
+            padding: 20px;
+        }
+        .player-name-big {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 16px 0;
+        }
+        .role-visual {
+            border-radius: 48px;
+            padding: 40px 20px;
+            margin: 20px 0;
+        }
+        .spy-visual {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+        }
+        .citizen-visual {
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            color: white;
+        }
+        .big-icon {
+            font-size: 80px;
+            margin-bottom: 16px;
+        }
+        .word-display {
+            font-size: 38px;
+            font-weight: 900;
+            background: white;
+            color: #2c3e2f;
+            padding: 20px;
+            border-radius: 40px;
+            margin-top: 16px;
+            letter-spacing: 4px;
+            word-break: break-word;
+        }
+        .next-btn {
+            background: #2c3e50;
+            box-shadow: 0 5px 0 #1a2632;
+            margin-top: 20px;
+        }
+
+        .timer-box {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3c2c, #2a5a3a);
+            border-radius: 60px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+        .timer-number {
+            font-size: 72px;
+            font-weight: 900;
+            font-family: monospace;
+            background: white;
+            display: inline-block;
+            padding: 20px 35px;
+            border-radius: 60px;
+            color: #e74c3c;
+            letter-spacing: 6px;
+        }
+        .game-info {
+            background: #fef9e6;
+            border-radius: 32px;
+            padding: 20px;
+            margin: 12px 0;
+            text-align: center;
+        }
+        .game-info p {
+            font-size: 16px;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .players-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+        .player-chip {
+            background: white;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,200,0.8);
+            font-size: 11px;
+            margin-top: 20px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: #ccc;
+            transition: all 0.3s;
+        }
+        .step-dot.active {
+            background: #f9d423;
+            width: 24px;
+        }
+
+        .rule-box {
+            background: #e8f0fe;
+            border-radius: 28px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: right;
+            font-size: 13px;
+            color: #2c3e50;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+<!-- بقیه کد بازی مثل قبل -->
+<div class="app">
+    <div class="header">
+        <h1>🕵️ پویا جاسوس</h1>
+    </div>
+
+    <div id="setupPage" class="card">
+        <div class="input-group">
+            <label>👥 تعداد کل بازیکنان (3 تا 10 نفر):</label>
+            <input type="number" id="totalPlayers" min="3" max="10" value="6">
+        </div>
+        <div class="input-group">
+            <label>🕵️ تعداد جاسوس‌ها (حداقل 1 تا حداکثر نصف بازیکنان):</label>
+            <input type="number" id="spyCount" min="1" max="3" value="1">
+        </div>
+        <div class="input-group">
+            <label>⏱️ زمان بحث (ثانیه):</label>
+            <select id="gameTime">
+                <option value="90">۱:۳۰ دقیقه</option>
+                <option value="120" selected>۲ دقیقه</option>
+                <option value="150">۲:۳۰ دقیقه</option>
+                <option value="180">۳ دقیقه</option>
+                <option value="240">۴ دقیقه</option>
+            </select>
+        </div>
+        <button id="configNextBtn">🎲 مرحله بعد: ثبت اسامی 🎲</button>
+        <div class="rule-box">
+            📋 <strong>قوانین پویا جاسوس:</strong><br>
+            • ابتدا تعداد بازیکنان و جاسوس‌ها را مشخص کنید<br>
+            • اسامی را وارد کنید<br>
+            • به نوبت گوشی دست هر بازیکن می‌گردد و نقش خود را می‌بیند<br>
+            • بعد از دیدن همه نقش‌ها، تایمر شروع می‌شود<br>
+            • شهروندان باید جاسوس را پیدا کنند، جاسوس باید کلمه را حدس بزند
+        </div>
+    </div>
+
+    <div id="namesPage" class="card hidden">
+        <div style="font-weight: 800; margin-bottom: 16px; text-align: center;">📝 نام بازیکنان را وارد کنید:</div>
+        <div id="namesInputsContainer"></div>
+        <button id="namesNextBtn">🎯 شروع نمایش نوبتی نقش‌ها 🎯</button>
+        <button id="backToSetupBtn" class="btn-secondary" style="margin-top: 8px;">🔙 برگشت</button>
+    </div>
+
+    <div id="revealPage" class="card hidden">
+        <div class="progress-steps" id="progressSteps"></div>
+        <div id="revealContent" class="reveal-screen"></div>
+        <button id="nextPlayerBtn" class="next-btn">👈 بعدی: نفر بعدی 👉</button>
+        <div class="footer">⚠️ گوشی را به بازیکن بعدی بدهید! فقط خودش نگاه کند.</div>
+    </div>
+
+    <div id="gamePage" class="card hidden">
+        <div class="timer-box">
+            <div class="timer-number" id="timerDisplay">00:00</div>
+            <div style="margin-top: 16px;">
+                <button id="startGameTimerBtn" style="background:#f39c12; padding:14px; font-size:18px;">▶ شروع تایمر بازی</button>
+            </div>
+        </div>
+        <div class="game-info">
+            <p><strong>🎭 وضعیت بازی</strong></p>
+            <p>🕵️‍♂️ تعداد جاسوس‌ها: <span id="spyCountDisplay">?</span> نفر</p>
+            <p>📍 کلمه مخفی: <strong id="wordHintDisplay">🔒 مخفی (فقط شهروندان می‌دانند)</strong></p>
+        </div>
+        <div style="background: #e8f0fe; border-radius: 28px; padding: 16px; margin-top: 12px;">
+            <div style="font-weight:800; margin-bottom:8px;">👥 لیست بازیکنان:</div>
+            <div id="gamePlayersList" class="players-list"></div>
+        </div>
+        <button id="resetAllBtn" style="background:#7f8c8d; margin-top: 16px;">🔄 شروع مجدد</button>
+        <div class="footer">💡 پس از اتمام تایمر، گروه با رأی‌گیری تصمیم می‌گیرند</div>
+    </div>
+</div>
+
+<script>
+    // کلمه‌های متعادل
+    const WORDS_DB = [
+        "کتابخانه", "استخر سرپوشیده", "رستوران لوکس", "سینما", "باشگاه بدنسازی", "مدرسه قدیمی", "بیمارستان خصوصی", "فرودگاه بین‌المللی", 
+        "هتل پنج ستاره", "موزه مدرن", "کافه شیک", "قطار سریع‌السیر", "کشتی کروز", "شهربازی", "پارک مرکزی", "مرکز خرید بزرگ", 
+        "بانک مرکزی", "دادگاه", "دانشگاه آزاد", "آزمایشگاه تحقیقاتی", "کارخانه خودروسازی", "مزرعه پرتقال", "کلیسای قدیمی", "مسجد تاریخی",
+        "قله اورست", "دریای خزر", "جنگل آمازون", "بیابان لوت", "غار علیصدر", "آبشار نیاگارا", "دریاچه وان", "جزیره کیش", 
+        "ساحل جنوب", "صخره‌های مرجانی", "دشت مغان", "تپه‌های مریخی", "یخچال طبیعی", "چشمه آب گرم", "کوه دماوند",
+        "پزشک جراح", "مهندس نرم‌افزار", "معلم ریاضی", "وکیل پایه یک", "نقاش مدرن", "نوازنده پیانو", "بازیگر تئاتر", "کارگردان سینما",
+        "لپ‌تاپ گیمینگ", "گوشی تاشو", "تلویزیون ۸K", "یخچال هوشمند", "ماشین برقی", "هواپیمای مسافربری", "قطار مغناطیسی", 
+        "موشک فضایی", "تلسکوپ فضایی", "میکروسکوپ الکترونی", "ربات صنعتی", "هدفون حذف نویز", "دوربین حرفه‌ای",
+        "پیتزا ایتالیایی", "برگرویژه", "سوشی ماکی", "پاستا آلفردو", "لازانیا مخصوص", "خورشت فسنجان", "کباب کوبیده", 
+        "واقعیت افزوده", "واقعیت مجازی", "ربات انسان‌نما", "هوش مصنوعی", "دستیار صوتی", "اینترنت اشیا", "رمزارز بیت‌کوین", 
+        "سیاه‌چاله فضایی", "کهکشان راه شیری", "گرانش ماه", "انرژی خورشیدی", "سلول بنیادی"
+    ];
+
+    let totalPlayerCount = 6, spyCountSetting = 1, gameDuration = 120;
+    let playerNames = [], playersData = [], currentRevealIndex = 0, currentWord = "", spyIndexes = [];
+    let gameActive = false, timerInterval = null, timeLeft = 0, isGameTimerRunning = false;
+
+    // عناصر DOM
+    const setupPage = document.getElementById('setupPage'), namesPage = document.getElementById('namesPage');
+    const revealPage = document.getElementById('revealPage'), gamePage = document.getElementById('gamePage');
+    const totalPlayersInput = document.getElementById('totalPlayers'), spyCountInput = document.getElementById('spyCount');
+    const gameTimeSelect = document.getElementById('gameTime'), configNextBtn = document.getElementById('configNextBtn');
+    const namesNextBtn = document.getElementById('namesNextBtn'), backToSetupBtn = document.getElementById('backToSetupBtn');
+    const nextPlayerBtn = document.getElementById('nextPlayerBtn'), startGameTimerBtn = document.getElementById('startGameTimerBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn'), namesInputsContainer = document.getElementById('namesInputsContainer');
+    const revealContent = document.getElementById('revealContent'), progressStepsDiv = document.getElementById('progressSteps');
+    const timerDisplaySpan = document.getElementById('timerDisplay'), gamePlayersList = document.getElementById('gamePlayersList');
+    const spyCountDisplay = document.getElementById('spyCountDisplay'), wordHintDisplay = document.getElementById('wordHintDisplay');
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function getRandomWord() {
+        return WORDS_DB[Math.floor(Math.random() * WORDS_DB.length)];
+    }
+
+    function updateSpyMax() {
+        let maxSpy = Math.floor(parseInt(totalPlayersInput.value) / 2);
+        if (maxSpy < 1) maxSpy = 1;
+        spyCountInput.max = maxSpy;
+        if (parseInt(spyCountInput.value) > maxSpy) spyCountInput.value = maxSpy;
+    }
+    totalPlayersInput.addEventListener('input', updateSpyMax);
+    
+    configNextBtn.addEventListener('click', () => {
+        totalPlayerCount = parseInt(totalPlayersInput.value);
+        spyCountSetting = parseInt(spyCountInput.value);
+        gameDuration = parseInt(gameTimeSelect.value);
+        if (totalPlayerCount < 3) { alert("حداقل 3 بازیکن لازم است"); return; }
+        namesInputsContainer.innerHTML = "";
+        for (let i = 1; i <= totalPlayerCount; i++) {
+            const div = document.createElement('div');
+            div.className = "input-group";
+            div.innerHTML = `<label>👤 نام بازیکن ${i}:</label><input type="text" id="name_${i}" placeholder="مثال: احمد" maxlength="20">`;
+            namesInputsContainer.appendChild(div);
+        }
+        setupPage.classList.add('hidden');
+        namesPage.classList.remove('hidden');
+    });
+    
+    backToSetupBtn.addEventListener('click', () => {
+        namesPage.classList.add('hidden');
+        setupPage.classList.remove('hidden');
+    });
+    
+    namesNextBtn.addEventListener('click', () => {
+        let tempNames = [];
+        for (let i = 1; i <= totalPlayerCount; i++) {
+            let nameInput = document.getElementById(`name_${i}`);
+            let nameVal = nameInput.value.trim();
+            if (!nameVal) { alert(`لطفاً نام بازیکن ${i} را وارد کنید`); return; }
+            tempNames.push(nameVal);
+        }
+        playerNames = tempNames;
+        currentWord = getRandomWord();
+        let totalIndices = [...Array(totalPlayerCount).keys()];
+        totalIndices = shuffleArray([...totalIndices]);
+        spyIndexes = totalIndices.slice(0, spyCountSetting);
+        playersData = [];
+        for (let i = 0; i < totalPlayerCount; i++) {
+            playersData.push({ name: playerNames[i], isSpy: spyIndexes.includes(i), secretWord: spyIndexes.includes(i) ? null : currentWord, seen: false });
+        }
+        playersData = shuffleArray([...playersData]);
+        spyIndexes = [];
+        for (let i = 0; i < playersData.length; i++) if (playersData[i].isSpy) spyIndexes.push(i);
+        currentRevealIndex = 0;
+        namesPage.classList.add('hidden');
+        revealPage.classList.remove('hidden');
+        updateRevealStep();
+    });
+    
+    function updateRevealStep() {
+        progressStepsDiv.innerHTML = "";
+        for (let i = 0; i < totalPlayerCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = `step-dot ${i === currentRevealIndex ? 'active' : ''}`;
+            progressStepsDiv.appendChild(dot);
+        }
+        if (currentRevealIndex >= totalPlayerCount) { finishRevealAndStartGame(); return; }
+        const player = playersData[currentRevealIndex];
+        if (player.isSpy) {
+            revealContent.innerHTML = `<div class="role-visual spy-visual"><div class="big-icon">🕵️‍♂️🕵️‍♀️</div><div class="player-name-big" style="color:white;">${escapeHtml(player.name)}</div><div style="font-size: 32px; font-weight: 800; margin: 16px 0;">شما جاسوس هستید!</div><div style="font-size: 18px;">کلمه مخفی را نمی‌دانید</div><div style="margin-top: 24px; font-size: 14px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 28px;">🎯 باید با دقت گوش کنید و کلمه را حدس بزنید</div></div>`;
+        } else {
+            revealContent.innerHTML = `<div class="role-visual citizen-visual"><div class="big-icon">🔍✅</div><div class="player-name-big" style="color:white;">${escapeHtml(player.name)}</div><div style="font-size: 24px; font-weight: 600;">شما شهروند هستید</div><div class="word-display">${escapeHtml(player.secretWord)}</div><div style="margin-top: 16px;">📍 این کلمه را می‌دانید، اما جاسوس نمی‌داند!</div></div>`;
+        }
+        player.seen = true;
+    }
+    
+    nextPlayerBtn.addEventListener('click', () => {
+        if (currentRevealIndex < totalPlayerCount - 1) { currentRevealIndex++; updateRevealStep(); }
+        else if (currentRevealIndex === totalPlayerCount - 1) { finishRevealAndStartGame(); }
+    });
+    
+    function finishRevealAndStartGame() {
+        revealPage.classList.add('hidden');
+        gamePage.classList.remove('hidden');
+        gameActive = true;
+        timeLeft = gameDuration;
+        updateTimerUI();
+        stopGameTimer();
+        updateGameUI();
+    }
+    
+    function updateGameUI() {
+        let playersHtml = '';
+        playersData.forEach(p => { playersHtml += `<div class="player-chip">${escapeHtml(p.name)}</div>`; });
+        gamePlayersList.innerHTML = playersHtml;
+        spyCountDisplay.innerText = spyCountSetting;
+        wordHintDisplay.innerText = "🔒 مخفی (فقط شهروندان می‌دانند)";
+    }
+    
+    function updateTimerUI() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplaySpan.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (timeLeft <= 10 && timeLeft > 0 && isGameTimerRunning) {
+            timerDisplaySpan.style.color = "#e74c3c";
+            timerDisplaySpan.style.animation = "pulse 0.5s infinite";
+        } else {
+            timerDisplaySpan.style.color = "#e74c3c";
+            timerDisplaySpan.style.animation = "none";
+        }
+    }
+    
+    function stopGameTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } isGameTimerRunning = false; }
+    
+    function startGameTimer() {
+        if (!gameActive) { alert("بازی فعال نیست!"); return; }
+        if (isGameTimerRunning) return;
+        if (timeLeft <= 0) { alert("زمان به پایان رسیده!"); return; }
+        isGameTimerRunning = true;
+        timerInterval = setInterval(() => {
+            if (timeLeft > 0 && isGameTimerRunning) {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft === 0) {
+                    stopGameTimer();
+                    alert("⏰ زمان تمام شد! حالا گروه با همفکری تصمیم بگیرید");
+                    gameActive = false;
+                }
+            }
+        }, 1000);
+    }
+    
+    function fullReset() {
+        stopGameTimer();
+        setupPage.classList.remove('hidden');
+        namesPage.classList.add('hidden');
+        revealPage.classList.add('hidden');
+        gamePage.classList.add('hidden');
+        gameActive = false;
+    }
+    
+    startGameTimerBtn.addEventListener('click', startGameTimer);
+    resetAllBtn.addEventListener('click', fullReset);
+    
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m) { return m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'; }); }
+    
+    updateSpyMax();
+</script>
+</body>
+</html>
